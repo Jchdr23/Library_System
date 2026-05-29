@@ -1,0 +1,689 @@
+
+/* ---------- CSS Variables (Color System) ---------- */
+:root {
+    --primary:       #2563eb;
+    --primary-dark:  #1d4ed8;
+    --primary-light: #eff6ff;
+    --success:       #16a34a;
+    --danger:        #dc2626;
+    --warning:       #d97706;
+    --purple:        #7c3aed;
+    --bg:            #f8fafc;
+    --surface:       #ffffff;
+    --border:        #e2e8f0;
+    --text:          #1e293b;
+    --text-muted:    #64748b;
+    --nav-bg:        #1e293b;
+    --radius:        12px;
+    --shadow:        0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-md:     0 4px 24px rgba(0,0,0,0.1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: var(--nav-bg) !important;
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff !important;
+}
+
+.navbar-brand i { color: #60a5fa; }
+
+.nav-link {
+    color: rgba(255,255,255,0.75) !important;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #fff !important;
+    background: rgba(255,255,255,0.1);
+}
+
+.user-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+    flex: 1;
+    padding-bottom: 2rem;
+}
+
+/* ---------- Page Header ---------- */
+.page-header h2 {
+    font-size: 1.75rem;
+    margin: 0;
+    color: var(--text);
+}
+
+/* ---------- Stats Cards ---------- */
+.stat-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stat-blue .stat-icon  { background: #eff6ff; color: #2563eb; }
+.stat-green .stat-icon { background: #f0fdf4; color: #16a34a; }
+.stat-amber .stat-icon { background: #fffbeb; color: #d97706; }
+.stat-purple .stat-icon{ background: #f5f3ff; color: #7c3aed; }
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ---------- Section Card ---------- */
+.section-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* ---------- Tables ---------- */
+.table {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: var(--bg);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 0.75rem;
+}
+
+.table tbody td {
+    padding: 0.85rem 0.75rem;
+    vertical-align: middle;
+    border-color: var(--border);
+}
+
+.table-hover tbody tr:hover {
+    background: #f8faff;
+}
+
+/* ---------- Badges ---------- */
+.category-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    border: 1px solid #bfdbfe;
+}
+
+.avail-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.avail-yes {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+.avail-no {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.status-borrowed {
+    background: #fffbeb;
+    color: #d97706;
+    border: 1px solid #fde68a;
+}
+
+.status-returned {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+/* ---------- Quick Link Cards ---------- */
+.quick-link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    color: var(--text);
+    font-weight: 500;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+}
+
+.quick-link-card i:first-child {
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.quick-link-card:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- Quick Action Cards (Admin) ---------- */
+.quick-action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1rem;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+}
+
+.quick-action-card i {
+    font-size: 1.75rem;
+    color: var(--primary);
+}
+
+.quick-action-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- Book Cards (Browse) ---------- */
+.book-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+    height: 100%;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.book-card.unavailable {
+    opacity: 0.75;
+}
+
+.book-cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.book-spine {
+    width: 80px;
+    height: 110px;
+    border-radius: 4px 8px 8px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -3px 3px 8px rgba(0,0,0,0.2);
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+}
+
+.book-info {
+    padding: 1rem;
+}
+
+.book-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 0.4rem 0 0.25rem;
+    line-height: 1.3;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-author {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.book-availability {
+    margin-top: 0.5rem;
+}
+
+/* ---------- Book Detail Page ---------- */
+.book-detail-cover {
+    text-align: center;
+}
+
+.big-book-spine {
+    width: 150px;
+    height: 210px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-radius: 6px 12px 12px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -6px 6px 20px rgba(0,0,0,0.25);
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+}
+
+.book-detail-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.book-detail-author {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.book-description {
+    background: var(--bg);
+    border-left: 3px solid var(--primary);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.book-description h6 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.book-meta-grid {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.meta-value {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+/* ---------- Search Bar ---------- */
+.search-bar-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* ---------- Input with Icon ---------- */
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    z-index: 1;
+}
+
+.input-with-icon .form-control {
+    padding-left: 38px;
+}
+
+/* ---------- Filter Tabs ---------- */
+.filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0;
+}
+
+.filter-tab {
+    padding: 0.6rem 1.25rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+}
+
+.filter-tab:hover {
+    color: var(--primary);
+}
+
+.filter-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+/* ---------- Empty State ---------- */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+}
+
+/* ---------- User Avatar Small ---------- */
+.user-avatar-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid #bfdbfe;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* ---------- Form Controls ---------- */
+.form-control, .form-select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    padding: 0.55rem 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    color: var(--text);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: var(--nav-bg);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+}
+
+/* ---------- AUTH PAGES ---------- */
+body.auth-page {
+    background: var(--bg);
+    display: block;
+}
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.auth-left {
+    flex: 1;
+    background: linear-gradient(135deg, #1e293b 0%, #1e40af 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-brand i {
+    font-size: 3rem;
+    color: #60a5fa;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.auth-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.auth-brand p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    max-width: 350px;
+    line-height: 1.7;
+}
+
+/* Decorative circles on auth left side */
+.auth-decoration { position: absolute; inset: 0; pointer-events: none; }
+
+.deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+}
+
+.c1 { width: 300px; height: 300px; top: -80px; right: -80px; }
+.c2 { width: 200px; height: 200px; bottom: 40px; right: 60px; }
+.c3 { width: 120px; height: 120px; bottom: 200px; left: -40px; }
+
+.auth-right {
+    width: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    padding: 2rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+}
+
+.auth-card h2 {
+    font-size: 1.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/*.demo-hint {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: #fffbeb;
+    border: 1px dashed #fcd34d;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: #92400e;
+    text-align: center;
+} */    
+
+/* ---------- Responsive Adjustments ---------- */
+@media (max-width: 768px) {
+    .auth-left { display: none; }
+    .auth-right { width: 100%; padding: 1.5rem; }
+    .auth-card { max-width: 100%; }
+    .stat-card { padding: 1rem; }
+    .stat-number { font-size: 1.5rem; }
+    .book-meta-grid { flex-wrap: wrap; gap: 1rem; }
+}

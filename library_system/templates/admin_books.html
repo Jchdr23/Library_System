@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Manage Books — LibraryMS{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="page-header mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h2><i class="bi bi-journals me-2"></i>Manage Books</h2>
+            <p class="text-muted mb-0">Add, edit, or delete books in the library</p>
+        </div>
+        <a href="{{ url_for('admin_add_book') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i>Add New Book
+        </a>
+    </div>
+
+    <div class="section-card">
+        {% if books %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" id="booksTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Total</th>
+                        <th>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ book.title }}</strong></td>
+                        <td>{{ book.author }}</td>
+                        <td><span class="category-badge">{{ book.category }}</span></td>
+                        <td>{{ book.quantity }}</td>
+                        <td>
+                            {% if book.available_quantity > 0 %}
+                                <span class="avail-badge avail-yes">{{ book.available_quantity }}</span>
+                            {% else %}
+                                <span class="avail-badge avail-no">0</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="{{ url_for('admin_edit_book', book_id=book.id) }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <form method="POST" action="{{ url_for('admin_delete_book', book_id=book.id) }}"
+                                      onsubmit="return confirm('Delete \'{{ book.title }}\'? This cannot be undone.')">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-2 text-muted">
+            <small>Total: {{ books|length }} books</small>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-journals"></i>
+            <p>No books in the library yet.</p>
+            <a href="{{ url_for('admin_add_book') }}" class="btn btn-primary">Add First Book</a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

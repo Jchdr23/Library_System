@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Borrow History — JMJ Library{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="page-header mb-4">
+        <h2><i class="bi bi-clock-history me-2"></i>Borrowing History</h2>
+        <p class="text-muted">All books you've ever borrowed</p>
+    </div>
+
+    <div class="section-card">
+        {% if history %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Borrowed On</th>
+                        <th>Returned On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in history %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ record.title }}</strong></td>
+                        <td>{{ record.author }}</td>
+                        <td><span class="category-badge">{{ record.category }}</span></td>
+                        <td>{{ record.borrow_date }}</td>
+                        <td>{{ record.return_date if record.return_date else '—' }}</td>
+                        <td>
+                            {% if record.status == 'borrowed' %}
+                                <span class="status-badge status-borrowed">
+                                    <i class="bi bi-bookmark-fill me-1"></i>Borrowed
+                                </span>
+                            {% else %}
+                                <span class="status-badge status-returned">
+                                    <i class="bi bi-check-circle-fill me-1"></i>Returned
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-2 text-muted">
+            <small>Total records: {{ history|length }}</small>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-clock-history"></i>
+            <p>You haven't borrowed any books yet.</p>
+            <a href="{{ url_for('books') }}" class="btn btn-primary">Browse Books</a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

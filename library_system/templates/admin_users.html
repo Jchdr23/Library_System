@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Manage Users — LibraryMS{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="page-header mb-4">
+        <h2><i class="bi bi-people me-2"></i>Manage Users</h2>
+        <p class="text-muted">All registered students</p>
+    </div>
+
+    <div class="section-card">
+        {% if users %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Registered</th>
+                        <th>Total Borrows</th>
+                        <th>Currently Borrowing</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>
+                            <span class="user-avatar-sm">{{ user.name[0].upper() }}</span>
+                            <strong class="ms-1">{{ user.name }}</strong>
+                        </td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.created_at.strftime('%b %d, %Y') if user.created_at else '—' }}</td>
+                        <td>{{ user.total_borrows or 0 }}</td>
+                        <td>
+                            {% if user.active_borrows and user.active_borrows > 0 %}
+                                <span class="status-badge status-borrowed">{{ user.active_borrows }} book(s)</span>
+                            {% else %}
+                                <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin_delete_user', user_id=user.id) }}"
+                                  onsubmit="return confirm('Delete user {{ user.name }}? This will also delete their borrow records.')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash-fill"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-2 text-muted">
+            <small>Total students: {{ users|length }}</small>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-people"></i>
+            <p>No students registered yet.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

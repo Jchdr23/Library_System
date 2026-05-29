@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — JMJ Library{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="page-header mb-4">
+        <h2><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h2>
+        <p class="text-muted">Library overview and management</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card stat-blue">
+                <div class="stat-icon"><i class="bi bi-journals"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ total_books }}</span>
+                    <span class="stat-label">Total Books</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card stat-green">
+                <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ total_users }}</span>
+                    <span class="stat-label">Registered Students</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card stat-amber">
+                <div class="stat-icon"><i class="bi bi-book-fill"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ active_borrows }}</span>
+                    <span class="stat-label">Active Borrows</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card stat-purple">
+                <div class="stat-icon"><i class="bi bi-arrow-left-right"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ total_borrows }}</span>
+                    <span class="stat-label">Total Transactions</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-3 mb-5">
+        <div class="col-12">
+            <h5 class="fw-semibold mb-3">Quick Actions</h5>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_add_book') }}" class="quick-action-card">
+                <i class="bi bi-plus-circle-fill"></i>
+                <span>Add New Book</span>
+            </a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_books') }}" class="quick-action-card">
+                <i class="bi bi-journals"></i>
+                <span>Manage Books</span>
+            </a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_borrows') }}" class="quick-action-card">
+                <i class="bi bi-arrow-left-right"></i>
+                <span>View Borrows</span>
+            </a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="{{ url_for('admin_users') }}" class="quick-action-card">
+                <i class="bi bi-people-fill"></i>
+                <span>Manage Users</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="section-card">
+        <div class="section-header">
+            <h4><i class="bi bi-activity me-2"></i>Recent Borrow Activity</h4>
+            <a href="{{ url_for('admin_borrows') }}" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+
+        {% if recent_activity %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rec in recent_activity %}
+                    <tr>
+                        <td>
+                            <span class="user-avatar-sm">{{ rec.user_name[0].upper() }}</span>
+                            {{ rec.user_name }}
+                        </td>
+                        <td><strong>{{ rec.title }}</strong></td>
+                        <td>{{ rec.borrow_date }}</td>
+                        <td>
+                            {% if rec.status == 'borrowed' %}
+                                <span class="status-badge status-borrowed">Borrowed</span>
+                            {% else %}
+                                <span class="status-badge status-returned">Returned</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p>No borrow activity yet.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Borrow Records — LibraryMS{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="page-header mb-4">
+        <h2><i class="bi bi-arrow-left-right me-2"></i>Borrow Records</h2>
+        <p class="text-muted">View and manage all borrow transactions</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs mb-4">
+        <a href="{{ url_for('admin_borrows') }}" class="filter-tab {% if not status_filter %}active{% endif %}">All</a>
+        <a href="{{ url_for('admin_borrows', status='borrowed') }}" class="filter-tab {% if status_filter == 'borrowed' %}active{% endif %}">
+            <i class="bi bi-bookmark-fill me-1"></i>Active
+        </a>
+        <a href="{{ url_for('admin_borrows', status='returned') }}" class="filter-tab {% if status_filter == 'returned' %}active{% endif %}">
+            <i class="bi bi-check-circle-fill me-1"></i>Returned
+        </a>
+    </div>
+
+    <div class="section-card">
+        {% if records %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Borrowed On</th>
+                        <th>Returned On</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rec in records %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>
+                            <span class="user-avatar-sm">{{ rec.user_name[0].upper() }}</span>
+                            <div class="d-inline-block ms-1">
+                                <div>{{ rec.user_name }}</div>
+                                <small class="text-muted">{{ rec.email }}</small>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>{{ rec.title }}</strong>
+                            <br><small class="text-muted">{{ rec.author }}</small>
+                        </td>
+                        <td>{{ rec.borrow_date }}</td>
+                        <td>{{ rec.return_date if rec.return_date else '—' }}</td>
+                        <td>
+                            {% if rec.status == 'borrowed' %}
+                                <span class="status-badge status-borrowed">Borrowed</span>
+                            {% else %}
+                                <span class="status-badge status-returned">Returned</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if rec.status == 'borrowed' %}
+                            <form method="POST" action="{{ url_for('admin_return_book', record_id=rec.id) }}"
+                                  onsubmit="return confirm('Mark this book as returned?')">
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    <i class="bi bi-check-lg me-1"></i>Mark Returned
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="text-muted small">Completed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-2 text-muted">
+            <small>Showing {{ records|length }} record(s)</small>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-arrow-left-right"></i>
+            <p>No borrow records found.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

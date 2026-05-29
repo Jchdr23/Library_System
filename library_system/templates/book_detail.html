@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — LibraryMS{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <a href="{{ url_for('books') }}" class="btn btn-sm btn-outline-secondary mb-4">
+        <i class="bi bi-arrow-left me-1"></i>Back to Books
+    </a>
+
+    <div class="row g-4">
+        <!-- Book Cover Visual -->
+        <div class="col-md-3">
+            <div class="book-detail-cover">
+                <div class="big-book-spine">
+                    <span>{{ book.category[0].upper() }}</span>
+                </div>
+                <p class="text-center mt-3 text-muted small">{{ book.category }}</p>
+            </div>
+        </div>
+
+        <!-- Book Info -->
+        <div class="col-md-9">
+            <div class="section-card">
+                <h2 class="book-detail-title">{{ book.title }}</h2>
+                <p class="book-detail-author"><i class="bi bi-person-fill me-2"></i>{{ book.author }}</p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-auto">
+                        <span class="category-badge fs-6">{{ book.category }}</span>
+                    </div>
+                    <div class="col-auto">
+                        {% if book.available_quantity > 0 %}
+                            <span class="avail-badge avail-yes">
+                                <i class="bi bi-check-circle-fill me-1"></i>{{ book.available_quantity }} of {{ book.quantity }} available
+                            </span>
+                        {% else %}
+                            <span class="avail-badge avail-no">
+                                <i class="bi bi-x-circle-fill me-1"></i>Not Available
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if book.description %}
+                <div class="book-description mb-4">
+                    <h6>About this Book</h6>
+                    <p>{{ book.description }}</p>
+                </div>
+                {% endif %}
+
+                <div class="book-meta-grid mb-4">
+                    <div class="meta-item">
+                        <span class="meta-label">Total Copies</span>
+                        <span class="meta-value">{{ book.quantity }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Available</span>
+                        <span class="meta-value">{{ book.available_quantity }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">{{ book.category }}</span>
+                    </div>
+                </div>
+
+                <!-- Borrow / Return / Unavailable Actions -->
+                {% if session.role != 'admin' %}
+                    {% if already_borrowed %}
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>You currently have this book borrowed.
+                        </div>
+                        <form method="POST" action="{{ url_for('return_book', record_id=already_borrowed.id) }}"
+                              onsubmit="return confirm('Return this book?')">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-arrow-return-left me-2"></i>Return This Book
+                            </button>
+                        </form>
+                    {% elif book.available_quantity > 0 %}
+                        <form method="POST" action="{{ url_for('borrow_book', book_id=book.id) }}"
+                              onsubmit="return confirm('Borrow \'{{ book.title }}\'?')">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-book me-2"></i>Borrow This Book
+                            </button>
+                        </form>
+                    {% else %}
+                        <button class="btn btn-secondary btn-lg" disabled>
+                            <i class="bi bi-x-circle me-2"></i>Not Available
+                        </button>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

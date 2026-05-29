@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard — JMJ Library{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Welcome Header -->
+    <div class="page-header mb-4">
+        <h2>Hello, {{ session.user_name }} 👋</h2>
+        <p class="text-muted">Here's your library overview</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stat-card stat-blue">
+                <div class="stat-icon"><i class="bi bi-book-fill"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ borrowed_count }}</span>
+                    <span class="stat-label">Currently Borrowed</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card stat-green">
+                <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ total_borrowed }}</span>
+                    <span class="stat-label">Total Borrowed</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card stat-amber">
+                <div class="stat-icon"><i class="bi bi-collection-fill"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ available_books }}</span>
+                    <span class="stat-label">Available Books</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Currently Borrowed Books -->
+    <div class="section-card">
+        <div class="section-header">
+            <h4><i class="bi bi-bookmark-fill me-2"></i>Currently Borrowed Books</h4>
+            <a href="{{ url_for('books') }}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>Borrow More
+            </a>
+        </div>
+
+        {% if current_books %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Borrowed On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in current_books %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ record.title }}</strong></td>
+                        <td>{{ record.author }}</td>
+                        <td><span class="category-badge">{{ record.category }}</span></td>
+                        <td>{{ record.borrow_date }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('return_book', record_id=record.id) }}"
+                                  onsubmit="return confirm('Return \'{{ record.title }}\'?')">
+                                <button type="submit" class="btn btn-sm btn-outline-success">
+                                    <i class="bi bi-arrow-return-left me-1"></i>Return
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p>You have no borrowed books right now.</p>
+            <a href="{{ url_for('books') }}" class="btn btn-primary">Browse Books</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Quick Links -->
+    <div class="row g-3 mt-2">
+        <div class="col-md-6">
+            <a href="{{ url_for('books') }}" class="quick-link-card">
+                <i class="bi bi-search"></i>
+                <span>Browse All Books</span>
+                <i class="bi bi-arrow-right ms-auto"></i>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a href="{{ url_for('borrow_history') }}" class="quick-link-card">
+                <i class="bi bi-clock-history"></i>
+                <span>View Borrowing History</span>
+                <i class="bi bi-arrow-right ms-auto"></i>
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
